@@ -1,9 +1,12 @@
+import {assertBunRuntime} from '../../runtime';
+assertBunRuntime(typeof process === 'undefined' ? undefined : process);
+
 import {setAbstractRuntimeString} from '@shopify/shopify-api/runtime';
 
 import {setAppBridgeUrlOverride} from '../../authenticate/helpers';
 
 setAbstractRuntimeString(() => {
-  return `Solid (Node)`;
+  return `Solid (Bun)`;
 });
 
 /* eslint-disable no-process-env */

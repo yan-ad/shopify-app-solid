@@ -19,9 +19,13 @@ This library does not port all of React Router, React, Polaris React, or App Bri
 
 ## Verification and limitations
 
-- Strict TypeScript checking, 25 server tests, 5 DOM/jsdom tests, and 4 SSR tests.
+- Strict TypeScript checking, 28 server tests, 5 DOM/Happy DOM tests, and 4 SSR tests.
 - Browser/server ESM builds, type declarations, and a smoke test that imports the built entrypoints and renders SSR output.
 - These tests do **not yet** verify OAuth/token exchange, billing, or webhooks end-to-end against a real Shopify development store. Those protocols retain the upstream implementation; the full upstream test suite has not been migrated.
 - No SolidStart scaffold or built-in server-function transport is provided. Request/response integration, auth/webhook routes, secrets, persistent session storage, deployment, CSP, and document rendering are the host application's responsibility.
-- Edge/worker runtime support is not claimed; the UI's SSR conditional export currently selects Node. Browser behavior is tested in jsdom, not in a real Shopify Admin browser session.
+- Edge/worker runtime support is not claimed; the server requires Bun >=1.4.5 and rejects Node; the UI SSR export selects Bun. Browser behavior is tested in Happy DOM, not in a real Shopify Admin browser session.
 - Upstream Jest/React tests and testing helpers are not exported. Future upstream updates require manual review and merging.
+
+## Bun-only support
+
+The server and tooling require Bun >=1.4.5. The Bun adapter replaces the removed Node adapter. A runtime guard enforces the server requirement independently of advisory engine metadata. `bun.lock` replaces the npm lockfile. Vitest runs under Bun; browser tests use Happy DOM because jsdom's Undici interceptor dependency is incompatible with the tested Bun runtime. Browser and SSR JSX remain separately compiled. Node-compatible APIs and transitive Node types may remain through Bun compatibility; Node itself is not a supported execution target. Performance has not been benchmarked, and live Shopify store flows remain unverified.

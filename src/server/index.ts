@@ -1,3 +1,5 @@
+import {assertBunRuntime} from './runtime';
+assertBunRuntime(typeof process === 'undefined' ? undefined : process);
 import '@shopify/shopify-api/adapters/web-api';
 import {setAbstractRuntimeString} from '@shopify/shopify-api/runtime';
 

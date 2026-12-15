@@ -19,9 +19,9 @@ Read these instructions before editing. Keep user-facing documentation, code com
 
 ## Toolchain and conventions
 
-- Require Node `>=26.0.0`. Verify the actual runtime with `node --version`; do not claim Node 26 validation when running another version.
-- Use npm and preserve `package-lock.json`. Run commands from the repository root unless noted.
-- Package identity is `@yan-ad/solid-shopify`; imports use `/server`, `/solid`, or `/adapters/node`. There is no root runtime entrypoint.
+- Require Bun `>=1.4.5`. Verify the actual runtime with `bun --version`; do not claim Bun validation when running another version.
+- Use Bun and preserve `bun.lock`. Run commands from the repository root unless noted.
+- Package identity is `@yan-ad/solid-shopify`; imports use `/server`, `/solid`, or `/adapters/bun`. There is no root runtime entrypoint.
 - Use TypeScript, ESM, and the existing code style. Keep changes focused and preserve public APIs unless a change is intentional and documented.
 - Do not edit generated `dist/` output or commit `node_modules/`, build output, or tarballs.
 - Keep Shopify clients and Solid runtimes external to library builds; avoid bundled duplicate reactive runtimes.
@@ -53,19 +53,19 @@ Consult installed types and current official documentation before changing frame
 ## Verification
 
 ```sh
-node --version
-npm ci
-npm run check
-npm pack --dry-run --json
+bun --version
+bun install --frozen-lockfile
+bun run check
+bun pm pack --dry-run
 git diff --check
 ```
 
-`npm run check` runs strict type checking, server/browser/SSR tests, all builds, and the built-entrypoint smoke test. Add regression tests for behavior changes. Inspect package dry-run output when changing exports, licenses, docs packaging, or package metadata.
+`bun run check` runs strict type checking, server/browser/SSR tests, all builds, and the built-entrypoint smoke test. Add regression tests for behavior changes. Inspect package dry-run output when changing exports, licenses, docs packaging, or package metadata.
 
 For the agent skill:
 
 ```sh
-npx skills add . --list
+bunx --bun skills add . --list
 ```
 
 Test installation in an isolated temporary project if changing the skill's structure. Do not install into a user's global agent configuration without permission.

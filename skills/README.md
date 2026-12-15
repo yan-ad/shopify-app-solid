@@ -1,13 +1,13 @@
 # Installable migration skill
 
-`migrate-shopify-react-router` guides coding agents through migrating a Shopify React Router application to `@yan-ad/solid-shopify` on SolidJS 2 and Node >=26.0.0.
+`migrate-shopify-react-router` guides coding agents through migrating a Shopify React Router application to `@yan-ad/solid-shopify` on SolidJS 2 and Bun >=1.4.5.
 
 ## Install from GitHub
 
 After these files are pushed to the repository:
 
 ```sh
-npx skills add yan-ad/shopify-app-solid --skill migrate-shopify-react-router
+bunx --bun skills add yan-ad/shopify-app-solid --skill migrate-shopify-react-router
 ```
 
 Add `--global` to install for your user rather than the current project. The CLI lets you select supported agents. Installing the skill does not install the Shopify library or modify your application.
@@ -17,13 +17,13 @@ Add `--global` to install for your user rather than the current project. The CLI
 Run this from the application you want to migrate:
 
 ```sh
-npx skills add /absolute/path/to/shopify-app-solid --skill migrate-shopify-react-router
+bunx --bun skills add /absolute/path/to/shopify-app-solid --skill migrate-shopify-react-router
 ```
 
 Verify available skills without installing:
 
 ```sh
-npx skills add /absolute/path/to/shopify-app-solid --list
+bunx --bun skills add /absolute/path/to/shopify-app-solid --list
 ```
 
 Ask your agent: “Use migrate-shopify-react-router to migrate this Shopify app to Solid 2.”

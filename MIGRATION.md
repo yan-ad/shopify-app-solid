@@ -6,7 +6,7 @@ This is not an official Shopify package or an automatic React-to-Solid converter
 
 ## 1. Plan the host application migration
 
-Before changing dependencies, choose a server host that can:
+Before changing dependencies, choose a Bun-compatible server host that can:
 
 - Receive standard Fetch `Request` objects and return `Response` objects.
 - Forward thrown Shopify responses without changing their status, body, or headers.
@@ -22,15 +22,15 @@ Keep the existing application working while migrating. Retain the same Shopify a
 
 ## 2. Install the local package and Solid 2 toolchain
 
-Requires Node `>=26.0.0`. In the existing application, install the npm package and Solid 2 dependencies:
+Requires Bun `>=1.4.5`. In the existing application, install the npm package using Bun and Solid 2 dependencies:
 
 ```sh
-npm install @yan-ad/solid-shopify
-npm install solid-js@^2.0.5 @solidjs/web@^2.0.5 @solidjs/router@^2.0.1
-npm install --save-dev @solidjs/vite-plugin@^3 vite@^8 typescript
+bun add @yan-ad/solid-shopify
+bun add solid-js@^2.0.5 @solidjs/web@^2.0.5 @solidjs/router@^2.0.1
+bun add --dev @solidjs/vite-plugin@^3 vite@^8 typescript
 ```
 
-Use the existing application's package manager and preserve its lockfile; the commands above show npm syntax. These commands require an available npm release. If installing an unreleased local version, run `npm ci`, `npm run check`, and `npm pack` in this repository, then install the generated tarball in the application. In a monorepo, a local workspace dependency is another option. Keep any Shopify session-storage adapter your application already uses.
+Migrate the application to Bun and commit `bun.lock`. Import the existing lockfile with `bun install` first, then remove the old lockfile after reviewing dependency resolution. Update CI, containers, process managers, and deployment commands to execute Bun rather than Node. These commands require an available npm release. If installing an unreleased local version, run `bun install --frozen-lockfile`, `bun run check`, and `bun pm pack` in this repository, then install the generated tarball in the application. In a monorepo, a local workspace dependency is another option. Keep any Shopify session-storage adapter your application already uses.
 
 Once no application code or remaining dependencies need React, remove `@shopify/shopify-app-react-router`, `react`, `react-dom`, `react-router`, their React type packages, and React-specific build plugins. Remove React-dependent UI packages only after replacing their usage; the Shopify port does not replace arbitrary React libraries.
 
@@ -64,8 +64,8 @@ Do not use the Solid 1 `vite-plugin-solid` plugin or `solid-js/web` imports. Sol
 | --- | --- |
 | `@shopify/shopify-app-react-router/server` | `@yan-ad/solid-shopify/server` |
 | `@shopify/shopify-app-react-router/react` | `@yan-ad/solid-shopify/solid` |
-| `@shopify/shopify-app-react-router/adapters/node` | `@yan-ad/solid-shopify/adapters/node` |
-| `@shopify/shopify-app-react-router/server/adapters/node` | `@yan-ad/solid-shopify/server/adapters/node` |
+| `@shopify/shopify-app-react-router/adapters/node` | `@yan-ad/solid-shopify/adapters/bun` |
+| `@shopify/shopify-app-react-router/server/adapters/node` | `@yan-ad/solid-shopify/server/adapters/bun` |
 | `@shopify/shopify-app-react-router/test-helpers` | No equivalent; replace with tests for your Fetch host and Solid components |
 
 There is no root package entrypoint. Import `/server` or `/solid` explicitly. The distribution is ESM-only; migrate CommonJS `require` usage as needed.
@@ -77,7 +77,7 @@ Keep the existing `shopifyApp` configuration in a server-only module and change 
 ```diff
 -import '@shopify/shopify-app-react-router/adapters/node';
 -import {shopifyApp} from '@shopify/shopify-app-react-router/server';
-+import '@yan-ad/solid-shopify/adapters/node';
++import '@yan-ad/solid-shopify/adapters/bun';
 +import {shopifyApp} from '@yan-ad/solid-shopify/server';
 ```
 
@@ -192,4 +192,8 @@ Do not change app URLs, redirect allowlists, webhook destinations, or scopes acc
 - [ ] Error statuses, redirects, response headers, and unknown errors survive the host adapter unchanged.
 - [ ] The installed package contains browser/SSR builds and declarations, not just source files.
 
-This repository's `npm run check` verifies the library's unit tests, builds, and distribution smoke test. It does **not** verify your host integration or Shopify development-store flows. Keep a rollback path to the previous deployment until those checks pass.
+This repository's `bun run check` verifies the library's unit tests, builds, and distribution smoke test. It does **not** verify your host integration or Shopify development-store flows. Keep a rollback path to the previous deployment until those checks pass.
+
+## Bun-only runtime migration
+
+This port no longer supports the Node server runtime. Use `@yan-ad/solid-shopify/adapters/bun`, set `engines.bun` to `>=1.4.5`, and start the server with Bun. The `engines` field is advisory; server imports also enforce the runtime. Update Docker/CI images, hosting runtime settings, launch scripts, and process managers. Check that session storage, database drivers, native extensions, and background workers support Bun before switching traffic. Keep browser code free of Bun/server imports. Bun implements many Node-compatible APIs, so a `node:` import does not itself imply a Node process is required. Do not claim lower latency or higher throughput without benchmarks of the consuming application.

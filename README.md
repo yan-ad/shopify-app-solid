@@ -2,23 +2,25 @@
 
 A community **SolidJS 2** port of Shopify's `@shopify/shopify-app-react-router`, maintained by **yan-ad**. The original package was authored by the **Shopify team (Shopify Inc.)**. This is not an official Shopify product.
 
+**Bun-only server:** `engines.bun` declares the minimum, and importing `/server` or `/adapters/bun` rejects Node or Bun older than 1.4.5. The `/adapters/node` export has been removed. Browser UI still runs in browsers. No performance improvement is claimed without application-specific benchmarks.
+
 This README adapts the configuration, Admin API, embedded layout, webhook, and session-storage workflows from [Shopify's React Router guide](https://shopify.dev/docs/api/shopify-app-react-router) for this port. It is not a copy of the React runtime: HTTP routing, document rendering, and data transport must be supplied by your Solid-compatible host. See [MIGRATION.md](MIGRATION.md) for the full migration checklist and [PORTING.md](PORTING.md) for the upstream snapshot and limitations.
 
 ## Requirements and installation
 
-- Node **>=26.0.0**, TypeScript, and ESM.
+- Bun **>=1.4.5**, TypeScript, and ESM.
 - Solid `^2.0.5`, `@solidjs/web` `^2.0.5`, and Solid Router `^2.0.1`.
 - `@solidjs/vite-plugin` 3.x with Vite 8/9 for application JSX compilation.
 - A host that accepts Fetch `Request` objects, returns `Response` objects, renders Solid 2 on the server, and hydrates in the browser.
 
-Install the npm package in the application you are migrating:
+Install the npm package using Bun in the application you are migrating:
 
 ```sh
-npm install @yan-ad/solid-shopify
-npm install solid-js@^2.0.5 @solidjs/web@^2.0.5 @solidjs/router@^2.0.1
+bun add @yan-ad/solid-shopify
+bun add solid-js@^2.0.5 @solidjs/web@^2.0.5 @solidjs/router@^2.0.1
 ```
 
-These commands require a release to be available on npm. Publishing access alone does not mean a release has been published. For an unreleased checkout, run `npm ci && npm run check && npm pack` in this repository and install the generated `yan-ad-solid-shopify-0.1.0.tgz` instead. The repository name remains unchanged for now.
+These commands require a release to be available on npm. Publishing access alone does not mean a release has been published. For an unreleased checkout, run `bun install --frozen-lockfile && bun run check && bun pm pack` in this repository and install the generated `yan-ad-solid-shopify-0.1.0.tgz` instead. The repository name remains unchanged for now.
 
 ## Entrypoints
 
@@ -26,7 +28,7 @@ These commands require a release to be available on npm. Publishing access alone
 | --- | --- |
 | `@yan-ad/solid-shopify/server` | Authentication, sessions, Admin/Storefront clients, billing, scopes, webhooks, Flow, fulfillment, POS, public extensions, and app proxy |
 | `@yan-ad/solid-shopify/solid` | Native Solid 2 `AppProvider`, `AppProxyProvider`, and `AppProxyLink` |
-| `@yan-ad/solid-shopify/adapters/node` | Node runtime adapter / App Bridge URL override |
+| `@yan-ad/solid-shopify/adapters/bun` | Bun runtime adapter / App Bridge URL override |
 
 There is no root runtime entrypoint. Shopify clients and session-storage adapters are framework-agnostic dependencies, not React packages that need to be rewritten. App Bridge and Polaris use the same official CDN scripts as upstream; this package does not port React Polaris or App Bridge React.
 
@@ -36,7 +38,7 @@ There is no root runtime entrypoint. Shopify clients and session-storage adapter
 | --- | --- |
 | `@shopify/shopify-app-react-router/server` | `@yan-ad/solid-shopify/server` |
 | `@shopify/shopify-app-react-router/react` | `@yan-ad/solid-shopify/solid` |
-| `@shopify/shopify-app-react-router/adapters/node` | `@yan-ad/solid-shopify/adapters/node` |
+| `@shopify/shopify-app-react-router/adapters/node` | `@yan-ad/solid-shopify/adapters/bun` |
 | React Router loaders/actions | Fetch handlers registered with your chosen server host |
 | `useLoaderData`, `useFetcher`, `Outlet` | Host-specific data transport and Solid Router composition |
 | JSX returned by `boundary.error` | A Fetch `Response` handled at the HTTP boundary |
@@ -64,7 +66,7 @@ export default defineConfig({plugins: [solid()]});
 }
 ```
 
-Do not use the Solid 1 `vite-plugin-solid` plugin or `solid-js/web`. Your host must configure its own SSR and hydration builds. The library's `/solid` export selects server output under the `node` condition and browser output under `browser`/default. Non-Node SSR hosts need explicit resolver configuration; edge/worker and SolidStart integrations are not verified.
+Do not use the Solid 1 `vite-plugin-solid` plugin or `solid-js/web`. Your host must configure its own SSR and hydration builds. The library's `/solid` export selects server output under the `bun` condition (with a `node` fallback for SSR tooling) and browser output under `browser`/default. The server entrypoint requires Bun at runtime; Node, edge/worker, and SolidStart host integrations are not supported as deployment targets.
 
 ## Configure Shopify and session storage
 
@@ -72,7 +74,7 @@ As in Shopify's original guide, create one server-side instance and provide pers
 
 ```ts
 // shopify.server.ts — server-only
-import '@yan-ad/solid-shopify/adapters/node';
+import '@yan-ad/solid-shopify/adapters/bun';
 import {ApiVersion, shopifyApp} from '@yan-ad/solid-shopify/server';
 import {sessionStorage} from './session-storage.server';
 
@@ -224,10 +226,10 @@ The server also retains billing/scopes APIs and authentication for Flow, fulfill
 ## Testing and troubleshooting
 
 ```sh
-node --version
-npm ci
-npm run check
-npm pack --dry-run --json
+bun --version
+bun install --frozen-lockfile
+bun run check
+bun pm pack --dry-run
 git diff --check
 ```
 
@@ -248,10 +250,10 @@ Library checks do not prove live Shopify behavior. Verify installation/login, ex
 ## Installable migration skill
 
 ```sh
-npx skills add yan-ad/shopify-app-solid --skill migrate-shopify-react-router
+bunx --bun skills add yan-ad/shopify-app-solid --skill migrate-shopify-react-router
 ```
 
-The GitHub command requires the skill files to have been pushed first. For a local checkout, run `npx skills add /absolute/path/to/shopify-app-solid --skill migrate-shopify-react-router` from the application being migrated. The skill bundles its migration guide; it does not install the library or migrate the app automatically. See [skill installation details](skills/README.md).
+The GitHub command requires the skill files to have been pushed first. For a local checkout, run `bunx --bun skills add /absolute/path/to/shopify-app-solid --skill migrate-shopify-react-router` from the application being migrated. The skill bundles its migration guide; it does not install the library or migrate the app automatically. See [skill installation details](skills/README.md).
 
 ## Upstream resources and attribution
 

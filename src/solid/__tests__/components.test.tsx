@@ -1,4 +1,4 @@
-// @vitest-environment jsdom
+// @vitest-environment happy-dom
 import {afterEach, describe, expect, it, vi} from 'vitest';
 import {createSignal, flush, useContext} from 'solid-js';
 import {render} from '@solidjs/web';
@@ -39,7 +39,7 @@ describe('AppProvider', () => {
     expect(scripts[0].dataset.apiKey).toBe('key');
     expect(scripts[1].src).toBe('https://cdn.shopify.com/shopifycloud/polaris-2.js');
     for (const script of scripts) {
-      expect(script.nonce).toBe('nonce');
+      expect(script.getAttribute('nonce')).toBe('nonce');
       expect(script.getAttribute('referrerpolicy')).toBe('no-referrer');
       expect(script.hasAttribute('integrity')).toBe(false);
     }

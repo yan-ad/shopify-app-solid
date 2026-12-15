@@ -9,7 +9,7 @@
     "access": "public"
   },
   "engines": {
-    "node": ">=26.0.0"
+    "bun": ">=1.4.5"
   },
   "files": [
     "dist",
@@ -30,21 +30,22 @@
       "types": "./dist/types/server/index.d.ts",
       "default": "./dist/server/index.js"
     },
-    "./adapters/node": {
-      "types": "./dist/types/server/adapters/node/index.d.ts",
-      "default": "./dist/server/adapters/node/index.js"
-    },
-    "./server/adapters/node": {
-      "types": "./dist/types/server/adapters/node/index.d.ts",
-      "default": "./dist/server/adapters/node/index.js"
-    },
     "./solid": {
       "types": "./dist/types/solid/index.d.ts",
+      "bun": "./dist/solid/server.js",
       "node": "./dist/solid/server.js",
       "browser": "./dist/solid/browser.js",
       "default": "./dist/solid/browser.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./adapters/bun": {
+      "types": "./dist/types/server/adapters/bun/index.d.ts",
+      "default": "./dist/server/adapters/bun/index.js"
+    },
+    "./server/adapters/bun": {
+      "types": "./dist/types/server/adapters/bun/index.d.ts",
+      "default": "./dist/server/adapters/bun/index.js"
+    }
   },
   "dependencies": {
     "@shopify/admin-api-client": "^2.0.1",
@@ -60,17 +61,18 @@
     "@solidjs/router": "^2.0.1"
   },
   "scripts": {
-    "build": "node scripts/build.mjs && tsc -p tsconfig.build.json",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run --config vitest.server.config.ts && vitest run --config vitest.browser.config.ts && vitest run --config vitest.ssr.config.ts",
-    "check": "npm run typecheck && npm test && npm run build && node scripts/smoke.mjs"
+    "build": "bun scripts/build.mjs && bun --bun x tsc -p tsconfig.build.json",
+    "typecheck": "bun --bun x tsc --noEmit",
+    "test": "bun --bun x vitest run --config vitest.server.config.ts && bun --bun x vitest run --config vitest.browser.config.ts && bun --bun x vitest run --config vitest.ssr.config.ts",
+    "check": "bun run typecheck && bun run test && bun run build && bun scripts/smoke.mjs"
   },
   "devDependencies": {
     "@solidjs/vite-plugin": "^3.0.1",
-    "@types/node": "^26.6.12",
-    "jsdom": "^31.3.0",
+    "@types/bun": "^1.4.5",
+    "happy-dom": "^21.0.4",
     "typescript": "^7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }

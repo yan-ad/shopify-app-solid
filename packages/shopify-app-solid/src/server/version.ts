@@ -1,0 +1,1 @@
+export const SHOPIFY_SOLID_LIBRARY_VERSION = '0.1.0';

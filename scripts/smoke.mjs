@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {renderToString} from '@solidjs/web';
+import {AppProvider} from '@yan-ad/solid-shopify/solid';
+import {boundary, redirect, shopifyApp} from '@yan-ad/solid-shopify/server';
+import '@yan-ad/solid-shopify/adapters/node';
+assert.equal(typeof shopifyApp, 'function');
+assert.equal(redirect('/auth').headers.get('location'), '/auth');
+const response = new Response('auth', {status: 401});
+assert.equal(boundary.error(response), response);
+const html = renderToString(() => AppProvider({apiKey: 'smoke', navigate() {}, children: 'Solid 2'}));
+assert.match(html, /app-bridge\.js/);
+assert.match(html, /Solid 2/);
+console.log('✓ Published entrypoints and compiled Solid 2 SSR smoke test passed');

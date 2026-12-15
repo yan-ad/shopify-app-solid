@@ -45,12 +45,17 @@
     "./server/adapters/bun": {
       "types": "./dist/types/server/adapters/bun/index.d.ts",
       "default": "./dist/server/adapters/bun/index.js"
+    },
+    "./test-helpers": {
+      "types": "./dist/types/server/test-helpers/index.d.ts",
+      "default": "./dist/server/test-helpers/index.js"
     }
   },
   "dependencies": {
     "@shopify/admin-api-client": "^2.0.1",
     "@shopify/shopify-api": "^15.1.4",
     "@shopify/shopify-app-session-storage": "^7.0.6",
+    "@shopify/shopify-app-session-storage-memory": "^8.0.6",
     "@shopify/storefront-api-client": "^2.0.1",
     "compare-versions": "^6.1.1",
     "isbot": "^5.2.2"

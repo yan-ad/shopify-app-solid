@@ -29,6 +29,7 @@ These commands require a release to be available on npm. Publishing access alone
 | `@yan-ad/solid-shopify/server` | Authentication, sessions, Admin/Storefront clients, billing, scopes, webhooks, Flow, fulfillment, POS, public extensions, and app proxy |
 | `@yan-ad/solid-shopify/solid` | Native Solid 2 `AppProvider`, `AppProxyProvider`, and `AppProxyLink` |
 | `@yan-ad/solid-shopify/adapters/bun` | Bun runtime adapter / App Bridge URL override |
+| `@yan-ad/solid-shopify/test-helpers` | Bun-compatible `testConfig()` and configuration types |
 
 There is no root runtime entrypoint. Shopify clients and session-storage adapters are framework-agnostic dependencies, not React packages that need to be rewritten. App Bridge and Polaris use the same official CDN scripts as upstream; this package does not port React Polaris or App Bridge React.
 
@@ -42,7 +43,7 @@ There is no root runtime entrypoint. Shopify clients and session-storage adapter
 | React Router loaders/actions | Fetch handlers registered with your chosen server host |
 | `useLoaderData`, `useFetcher`, `Outlet` | Host-specific data transport and Solid Router composition |
 | JSX returned by `boundary.error` | A Fetch `Response` handled at the HTTP boundary |
-| `/test-helpers` / `testConfig()` | No exported equivalent; use explicit test configuration and host/Solid tests |
+| `@shopify/shopify-app-react-router/test-helpers` | `@yan-ad/solid-shopify/test-helpers` (`testConfig()`) |
 
 Keep the same app identity, credentials, scopes, API version, billing plans, URLs, and persistent session database unless changing them intentionally. React hooks and React-only UI components cannot be migrated by changing import names alone. Solid Router is a UI router, not a replacement for React Router's server runtime.
 
@@ -235,7 +236,27 @@ git diff --check
 
 The root package contains `src/server`, `src/solid`, `scripts`, and `skills`; there is no `packages/` workspace. `check` runs strict type checking, server/browser/SSR tests, separate builds, and a built-entrypoint import/SSR smoke test. Solid browser tests compile the router's published JSX; SSR needs its own compilation, not just a Node test environment.
 
-Unlike upstream, this port does not export `/test-helpers` or `testConfig()`. Inject explicit test configuration and a suitable isolated session store into tests. Do not change production credentials/storage or disable signature verification to make tests pass.
+### Test configuration helper
+
+The upstream public `testConfig()` helper is ported without React Router or Jest dependencies:
+
+```ts
+import {describe, expect, it} from 'vitest';
+import {ApiVersion, shopifyApp} from '@yan-ad/solid-shopify/server';
+import {testConfig} from '@yan-ad/solid-shopify/test-helpers';
+
+it('constructs an isolated test app', () => {
+  const config = testConfig({apiVersion: ApiVersion.January26});
+  const app = shopifyApp(config);
+  expect(app.sessionStorage).toBe(config.sessionStorage);
+});
+```
+
+Use your existing test runner under Bun (for Vitest, use `bun --bun x vitest run`). The helper supplies upstream placeholder credentials, `isTesting: true`, debug logging, and in-memory session storage. Pass the API version explicitly, as upstream's helper does not choose one. Overrides include custom session storage, logger settings, distribution, and future flags; `TestConfig` and `TestOverridesArg` types are exported too.
+
+Each call creates a fresh session store and scopes array, unlike upstream's shared defaults, preventing cross-test leakage. A provided storage override is preserved. The helper does not install mocks, intercept HTTP, mount components, emulate a host router, or bypass authentication. Shopify API-specific utilities remain in `@shopify/shopify-api/test-helpers`; private upstream Jest test fixtures are not public exports of this package.
+
+**Never use `testConfig()` or its in-memory storage in production.** The placeholder credentials, testing mode, and nonpersistent sessions are for isolated tests only. Do not change production credentials/storage or disable signature verification to make tests pass.
 
 Common migration failures:
 

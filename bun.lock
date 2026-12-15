@@ -8,6 +8,7 @@
         "@shopify/admin-api-client": "^2.0.1",
         "@shopify/shopify-api": "^15.1.4",
         "@shopify/shopify-app-session-storage": "^7.0.6",
+        "@shopify/shopify-app-session-storage-memory": "^8.0.6",
         "@shopify/storefront-api-client": "^2.0.1",
         "compare-versions": "^6.1.1",
         "isbot": "^5.2.2",
@@ -89,6 +90,8 @@
     "@shopify/shopify-api": ["@shopify/shopify-api@15.1.4", "", { "dependencies": { "@shopify/admin-api-client": "^2.0.1", "@shopify/graphql-client": "^2.0.1", "@shopify/storefront-api-client": "^2.0.1", "compare-versions": "^6.1.1", "isbot": "^5.2.2", "jose": "^5.9.6", "lossless-json": "^4.3.3", "tslib": "^2.8.1" } }, "sha512-fAxD6KX5FnjjxtBx3NswNCtl3Sk4DjweNVUb014ShYkCYcEuJX7XSd4MEXz0iObrec8zSWFsvMuTlyV0EZmbww=="],
 
     "@shopify/shopify-app-session-storage": ["@shopify/shopify-app-session-storage@7.0.6", "", { "peerDependencies": { "@shopify/shopify-api": "^15.0.0" } }, "sha512-Q/1hv6vyF+b3V9vyXr1gY4MxmbnbIFhOdwafufnAmIZ/qnk3iOjdviz/RD7ZkumYfZWeLoLW7suTEKkrDPb/0g=="],
+
+    "@shopify/shopify-app-session-storage-memory": ["@shopify/shopify-app-session-storage-memory@8.0.6", "", { "peerDependencies": { "@shopify/shopify-api": "^15.0.0", "@shopify/shopify-app-session-storage": "^7.0.0" } }, "sha512-Kl0/pPM5Y9M/R/h3jOxGnJklsJTq9ygq12Te1R12y7kCP5Erk8Dm7Xc273JLytRa17WdIW3Wp1m1kbfJxHQ83w=="],
 
     "@shopify/storefront-api-client": ["@shopify/storefront-api-client@2.0.1", "", { "dependencies": { "@shopify/graphql-client": "^2.0.1" } }, "sha512-GsEb5L3y8ffqWHr7LPyrs8tFtfZJPlyC1kS3YClGQXX1eWS3HqWysvMwnEiXbYwCA0pUkthvAcqLZj/xXx3wCQ=="],
 

@@ -66,7 +66,7 @@ Do not use the Solid 1 `vite-plugin-solid` plugin or `solid-js/web` imports. Sol
 | `@shopify/shopify-app-react-router/react` | `@yan-ad/solid-shopify/solid` |
 | `@shopify/shopify-app-react-router/adapters/node` | `@yan-ad/solid-shopify/adapters/bun` |
 | `@shopify/shopify-app-react-router/server/adapters/node` | `@yan-ad/solid-shopify/server/adapters/bun` |
-| `@shopify/shopify-app-react-router/test-helpers` | No equivalent; replace with tests for your Fetch host and Solid components |
+| `@shopify/shopify-app-react-router/test-helpers` | `@yan-ad/solid-shopify/test-helpers` |
 
 There is no root package entrypoint. Import `/server` or `/solid` explicitly. The distribution is ESM-only; migrate CommonJS `require` usage as needed.
 
@@ -197,3 +197,9 @@ This repository's `bun run check` verifies the library's unit tests, builds, and
 ## Bun-only runtime migration
 
 This port no longer supports the Node server runtime. Use `@yan-ad/solid-shopify/adapters/bun`, set `engines.bun` to `>=1.4.5`, and start the server with Bun. The `engines` field is advisory; server imports also enforce the runtime. Update Docker/CI images, hosting runtime settings, launch scripts, and process managers. Check that session storage, database drivers, native extensions, and background workers support Bun before switching traffic. Keep browser code free of Bun/server imports. Bun implements many Node-compatible APIs, so a `node:` import does not itself imply a Node process is required. Do not claim lower latency or higher throughput without benchmarks of the consuming application.
+
+## Migrating test utilities
+
+Replace the upstream helper import with `import {testConfig} from '@yan-ad/solid-shopify/test-helpers'`. Keep passing an explicit `apiVersion` to `testConfig({apiVersion: yourApiVersion})` before constructing `shopifyApp`. Logger, future-flag, distribution, and session-storage overrides are supported, and `TestConfig` / `TestOverridesArg` types are exported. Unlike upstream, calls receive isolated default stores and scopes arrays. Run the test runner under Bun; no Jest globals or React Router runtime are required by this helper.
+
+Use it only in tests: its placeholder credentials, testing mode, and in-memory sessions are not production configuration. It does not provide private upstream Jest fixtures, HTTP mocks, React rendering utilities, or a host router adapter. Preserve signature verification and add tests for your actual Fetch host and Solid components separately.

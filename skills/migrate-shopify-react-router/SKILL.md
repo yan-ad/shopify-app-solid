@@ -31,7 +31,8 @@ Never expose secrets or access tokens, delete sessions, bypass authentication, c
 - Do not parse every auth response as JSON or inject returned HTML into the DOM. Preserve document-navigation/reauthorization semantics.
 - Preserve HTTP methods, validation, authorization, CSRF protections, response status, redirects, and security headers.
 - Mutable Shopify CDN scripts must not get fabricated SRI hashes. Preserve nonce/CSP integration and the provider's referrer policy.
-- No upstream `/test-helpers`, CommonJS, Solid 1 compatibility, or automatic React-to-Solid conversion is supplied.
+- Migrate upstream `/test-helpers` imports to `@yan-ad/solid-shopify/test-helpers`. `testConfig()` preserves test defaults/overrides with fresh default storage per call; pass an explicit API version. Never use its placeholder credentials, testing mode, or memory storage in production. Private upstream Jest fixtures and host/UI mocks are not supplied.
+- No CommonJS, Solid 1 compatibility, or automatic React-to-Solid conversion is supplied.
 
 ## Existing-application migration contract
 

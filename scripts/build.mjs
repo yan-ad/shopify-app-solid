@@ -1,7 +1,7 @@
 import {build} from 'vite';
 import solid from '@solidjs/vite-plugin';
 import {rm} from 'node:fs/promises';
-const root = 'packages/shopify-app-solid';
+const root = '.';
 await rm(`${root}/dist`, {recursive: true, force: true});
 // Keep peers and Shopify clients external; never bundle a second reactive runtime.
 const external = id => !id.startsWith('.') && !id.startsWith('/') && !id.startsWith('\0');

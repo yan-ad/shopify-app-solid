@@ -16,30 +16,21 @@ Before changing dependencies, choose a server host that can:
 
 Solid Router handles UI navigation; it does **not** replace React Router's server loaders, actions, HTTP endpoints, or document rendering by itself. This package does not supply a SolidStart scaffold or a server-function transport adapter. Select and verify a host compatible with Solid 2 before migrating production traffic.
 
+Create a migration inventory before editing: for every route, record its URL, HTTP methods, loader/action behavior, authentication surface, redirects, headers, validation, UI, and tests. Include resource/API routes, background jobs, database access, file uploads, downloads, and third-party React components when present. Map each item to an owner and equivalent implementation in the chosen host. Preserve public URLs, form field names, response shapes, and business behavior unless a change is explicitly approved. Do not declare migration complete while required routes or dependencies remain unresolved.
+
 Keep the existing application working while migrating. Retain the same Shopify app identity, API key/secret, scopes, API version, distribution, billing configuration, and persistent session storage unless changing them intentionally. Do not delete existing sessions as part of a framework migration.
 
 ## 2. Install the local package and Solid 2 toolchain
 
-Requires Node `>=26.0.0`. The package has not been published to npm; do not assume `npm install @yan-ad/solid-shopify` will work.
-
-In this repository:
+Requires Node `>=26.0.0`. In the existing application, install the npm package and Solid 2 dependencies:
 
 ```sh
-npm install
-npm run check
-npm pack --workspace @yan-ad/solid-shopify
-```
-
-In the application being migrated:
-
-```sh
-# Replace the path with the tarball generated above.
-npm install /absolute/path/to/yan-ad-solid-shopify-0.1.0.tgz
+npm install @yan-ad/solid-shopify
 npm install solid-js@^2.0.5 @solidjs/web@^2.0.5 @solidjs/router@^2.0.1
 npm install --save-dev @solidjs/vite-plugin@^3 vite@^8 typescript
 ```
 
-For a monorepo, use your package manager's local workspace dependency mechanism instead of the tarball. Keep any Shopify session-storage adapter your application already uses.
+Use the existing application's package manager and preserve its lockfile; the commands above show npm syntax. These commands require an available npm release. If installing an unreleased local version, run `npm ci`, `npm run check`, and `npm pack` in this repository, then install the generated tarball in the application. In a monorepo, a local workspace dependency is another option. Keep any Shopify session-storage adapter your application already uses.
 
 Once no application code or remaining dependencies need React, remove `@shopify/shopify-app-react-router`, `react`, `react-dom`, `react-router`, their React type packages, and React-specific build plugins. Remove React-dependent UI packages only after replacing their usage; the Shopify port does not replace arbitrary React libraries.
 
@@ -199,6 +190,6 @@ Do not change app URLs, redirect allowlists, webhook destinations, or scopes acc
 - [ ] Valid webhooks are processed; invalid signatures are rejected without bypassing authentication.
 - [ ] App proxy URLs, public extensions, POS, and other enabled integrations work where applicable.
 - [ ] Error statuses, redirects, response headers, and unknown errors survive the host adapter unchanged.
-- [ ] The installed tarball contains browser/SSR builds and declarations, not just source files.
+- [ ] The installed package contains browser/SSR builds and declarations, not just source files.
 
 This repository's `npm run check` verifies the library's unit tests, builds, and distribution smoke test. It does **not** verify your host integration or Shopify development-store flows. Keep a rollback path to the previous deployment until those checks pass.

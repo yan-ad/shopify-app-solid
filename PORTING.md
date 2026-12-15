@@ -6,8 +6,8 @@
 - Community port version: `0.1.0`
 - Port author: yan-ad; published package name: `@yan-ad/solid-shopify`.
 - Original author: the Shopify team (Shopify Inc.).
-- The port is MIT-licensed, with both yan-ad and Shopify copyright notices in `LICENSE.md` and `packages/shopify-app-solid/LICENSE.md`.
-- Shopify's original MIT license is preserved verbatim in `packages/shopify-app-solid/licenses/shopify-app-react-router.MIT.md`; attribution is bundled in `NOTICE.md`.
+- The port is MIT-licensed, with both yan-ad and Shopify copyright notices in `LICENSE.md`.
+- Shopify's original MIT license is preserved verbatim in `licenses/shopify-app-react-router.MIT.md`; attribution is bundled in `NOTICE.md`.
 
 ## Changes
 

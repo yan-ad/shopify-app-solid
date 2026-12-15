@@ -2,25 +2,25 @@
 
 ## Project
 
-This repository contains `@yan-ad/solid-shopify`, a community SolidJS 2 port of Shopify's `@shopify/shopify-app-react-router`. It is a library workspace, not a runnable Shopify application scaffold. The repository name and package directory may differ from the published package name; do not rename either without a request.
+This repository contains `@yan-ad/solid-shopify`, a community SolidJS 2 port of Shopify's `@shopify/shopify-app-react-router`. It is a single-package library, not a runnable Shopify application scaffold. The repository name may differ from the published package name; do not rename it without a request.
 
 Read these instructions before editing. Keep user-facing documentation, code comments, and responses in English. Never commit, push, publish, or deploy unless explicitly requested.
 
 ## Repository map
 
-- `packages/shopify-app-solid/src/server/`: Shopify authentication, API clients, billing, webhooks, headers, and Fetch-based boundaries.
-- `packages/shopify-app-solid/src/solid/`: native Solid 2 providers and app proxy link, including browser and SSR tests.
+- `src/server/`: Shopify authentication, API clients, billing, webhooks, headers, and Fetch-based boundaries.
+- `src/solid/`: native Solid 2 providers and app proxy link, including browser and SSR tests.
 - `scripts/build.mjs`: externalized ESM backend plus separate browser/SSR UI builds.
 - `scripts/smoke.mjs`: imports the built package and checks SSR rendering.
-- `packages/shopify-app-solid/MIGRATION.md`: canonical migration guide.
+- `MIGRATION.md`: canonical migration guide.
 - `skills/migrate-shopify-react-router/`: installable agent skill with a bundled migration reference.
 - `PORTING.md`: upstream snapshot, scope, and known limitations.
-- `LICENSE.md`, package `LICENSE.md`, `NOTICE.md`, and `licenses/`: port licensing and original Shopify attribution.
+- `LICENSE.md`, `NOTICE.md`, and `licenses/`: port licensing and original Shopify attribution.
 
 ## Toolchain and conventions
 
 - Require Node `>=26.0.0`. Verify the actual runtime with `node --version`; do not claim Node 26 validation when running another version.
-- Use npm workspaces and preserve `package-lock.json`. Run commands from the repository root unless noted.
+- Use npm and preserve `package-lock.json`. Run commands from the repository root unless noted.
 - Package identity is `@yan-ad/solid-shopify`; imports use `/server`, `/solid`, or `/adapters/node`. There is no root runtime entrypoint.
 - Use TypeScript, ESM, and the existing code style. Keep changes focused and preserve public APIs unless a change is intentional and documented.
 - Do not edit generated `dist/` output or commit `node_modules/`, build output, or tarballs.
@@ -56,7 +56,7 @@ Consult installed types and current official documentation before changing frame
 node --version
 npm ci
 npm run check
-npm pack --workspace @yan-ad/solid-shopify --dry-run --json
+npm pack --dry-run --json
 git diff --check
 ```
 
@@ -75,7 +75,7 @@ Library checks do not prove live Shopify behavior. Report which commands actuall
 ## Documentation, skill, and licensing maintenance
 
 - Keep docs in English and match the actual exports and package name.
-- When editing `packages/shopify-app-solid/MIGRATION.md`, update `skills/migrate-shopify-react-router/references/migration.md` to the same content. The installed skill must remain self-contained.
+- When editing `MIGRATION.md`, update `skills/migrate-shopify-react-router/references/migration.md` to the same content. The installed skill must remain self-contained.
 - Keep `skills/README.md`, the skill frontmatter, and installation commands consistent. Repository URLs stay unchanged until a repository rename is requested.
 - Keep the upstream snapshot and compatibility limitations accurate; do not imply official Shopify affiliation or universal host support.
 - Preserve Shopify's original MIT copyright/permission notice and the port's yan-ad attribution. Ensure license and notice files remain in the package tarball.

@@ -5,5 +5,5 @@
     "strict": true, "skipLibCheck": true, "jsx": "preserve", "jsxImportSource": "@solidjs/web",
     "types": ["node"], "esModuleInterop": true
   },
-  "include": ["packages/**/*.ts", "packages/**/*.tsx", "vitest.*.config.ts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "vitest.*.config.ts"]
 }

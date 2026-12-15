@@ -28,4 +28,4 @@ npx skills add /absolute/path/to/shopify-app-solid --list
 
 Ask your agent: “Use migrate-shopify-react-router to migrate this Shopify app to Solid 2.”
 
-The skill includes its own migration reference; it does not depend on files outside its installed directory. Its reference is copied from `packages/shopify-app-solid/MIGRATION.md`; keep both in sync when updating migration instructions.
+The skill includes its own migration reference; it does not depend on files outside its installed directory. Its reference is copied from `MIGRATION.md`; keep both in sync when updating migration instructions.

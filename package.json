@@ -1,10 +1,64 @@
 {
-  "name": "shopify-app-solid-workspace",
-  "private": true,
-  "license": "MIT",
+  "name": "@yan-ad/solid-shopify",
+  "version": "0.1.0",
+  "description": "Community SolidJS 2 port of Shopify's app React Router integration",
   "type": "module",
-  "workspaces": ["packages/*"],
-  "engines": {"node": ">=26.0.0"},
+  "license": "MIT",
+  "author": "yan-ad",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "files": [
+    "dist",
+    "src",
+    "LICENSE.md",
+    "NOTICE.md",
+    "licenses",
+    "README.md",
+    "MIGRATION.md",
+    "PORTING.md"
+  ],
+  "sideEffects": [
+    "./dist/server/index.js",
+    "./dist/server/adapters/**/*.js"
+  ],
+  "exports": {
+    "./server": {
+      "types": "./dist/types/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    },
+    "./adapters/node": {
+      "types": "./dist/types/server/adapters/node/index.d.ts",
+      "default": "./dist/server/adapters/node/index.js"
+    },
+    "./server/adapters/node": {
+      "types": "./dist/types/server/adapters/node/index.d.ts",
+      "default": "./dist/server/adapters/node/index.js"
+    },
+    "./solid": {
+      "types": "./dist/types/solid/index.d.ts",
+      "node": "./dist/solid/server.js",
+      "browser": "./dist/solid/browser.js",
+      "default": "./dist/solid/browser.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@shopify/admin-api-client": "^2.0.1",
+    "@shopify/shopify-api": "^15.1.4",
+    "@shopify/shopify-app-session-storage": "^7.0.6",
+    "@shopify/storefront-api-client": "^2.0.1",
+    "compare-versions": "^6.1.1",
+    "isbot": "^5.2.2"
+  },
+  "peerDependencies": {
+    "solid-js": "^2.0.5",
+    "@solidjs/web": "^2.0.5",
+    "@solidjs/router": "^2.0.1"
+  },
   "scripts": {
     "build": "node scripts/build.mjs && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
